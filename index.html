@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0d12">
+    <meta
+        name="description"
+        content="SECURE - Gere senhas aleatórias diretamente no navegador."
+    >
+    <title>SECURE 1.0 | Gerador de Senhas</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <a href="./" class="logo" aria-label="SECURE - Página inicial">
+                <span class="logo-icon" aria-hidden="true">⌑</span>
+                <span>SECURE</span>
+                <span class="version">1.0</span>
+            </a>
+
+            <button
+                class="theme-toggle"
+                id="theme-toggle"
+                type="button"
+                aria-label="Ativar tema claro"
+                aria-pressed="false"
+            >
+                <span id="theme-icon" aria-hidden="true">☀</span>
+            </button>
+        </header>
+
+        <main class="main">
+            <section class="intro">
+                <span class="eyebrow">GERADOR DE SENHAS</span>
+                <h1>Suas senhas,<br><span>mais seguras.</span></h1>
+                <p>Gere senhas aleatórias de forma simples e diretamente no seu navegador.</p>
+            </section>
+
+            <section class="generator" aria-labelledby="generator-title">
+                <h2 id="generator-title">Gerar senha</h2>
+
+                <div class="password-result">
+                    <label class="visually-hidden" for="password-output">
+                        Senha gerada
+                    </label>
+
+                    <input
+                        type="text"
+                        id="password-output"
+                        readonly
+                        spellcheck="false"
+                        autocomplete="off"
+                        placeholder="Sua senha aparecerá aqui"
+                    >
+
+                    <button
+                        class="copy-button"
+                        id="copy-button"
+                        type="button"
+                        disabled
+                        aria-label="Copiar senha"
+                    >
+                        <span aria-hidden="true">▢</span>
+                        <span>Copiar</span>
+                    </button>
+                </div>
+
+                <div class="settings">
+                    <div class="length-heading">
+                        <label for="password-length">Tamanho da senha</label>
+                        <output id="length-value" for="password-length">16</output>
+                    </div>
+
+                    <input
+                        type="range"
+                        id="password-length"
+                        min="4"
+                        max="64"
+                        value="16"
+                    >
+
+                    <div class="range-labels">
+                        <span>4 caracteres</span>
+                        <span>64 caracteres</span>
+                    </div>
+
+                    <div class="options-heading">
+                        <h3>Tipos de caracteres</h3>
+                        <p>Escolha quais caracteres poderão ser utilizados.</p>
+                    </div>
+
+                    <div class="options">
+                        <label class="option">
+                            <input type="checkbox" id="uppercase" checked>
+                            <span class="custom-checkbox" aria-hidden="true"></span>
+                            <span class="option-text">
+                                <strong>Letras maiúsculas</strong>
+                                <small>A até Z</small>
+                            </span>
+                        </label>
+
+                        <label class="option">
+                            <input type="checkbox" id="lowercase" checked>
+                            <span class="custom-checkbox" aria-hidden="true"></span>
+                            <span class="option-text">
+                                <strong>Letras minúsculas</strong>
+                                <small>a até z</small>
+                            </span>
+                        </label>
+
+                        <label class="option">
+                            <input type="checkbox" id="numbers" checked>
+                            <span class="custom-checkbox" aria-hidden="true"></span>
+                            <span class="option-text">
+                                <strong>Números</strong>
+                                <small>0 até 9</small>
+                            </span>
+                        </label>
+
+                        <label class="option">
+                            <input type="checkbox" id="symbols">
+                            <span class="custom-checkbox" aria-hidden="true"></span>
+                            <span class="option-text">
+                                <strong>Símbolos</strong>
+                                <small>! @ # $ % &amp; *</small>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <button class="generate-button" id="generate-button" type="button">
+                    <span aria-hidden="true">↻</span>
+                    Gerar nova senha
+                </button>
+
+                <p class="status-message" id="status-message" role="status" aria-live="polite">
+                    Sua senha será gerada diretamente no navegador.
+                </p>
+            </section>
+
+            <section class="info">
+                <div class="info-icon" aria-hidden="true">ⓘ</div>
+                <div>
+                    <h2>Privacidade e segurança</h2>
+                    <p>As senhas são geradas no próprio navegador utilizando recursos criptográficos. Nenhuma senha é enviada ou armazenada pela aplicação.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <span>SECURE 1.0</span>
+            <span>Simples, privado e direto.</span>
+        </footer>
+    </div>
+</body>
+</html>
