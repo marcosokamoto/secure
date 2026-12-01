@@ -27,18 +27,6 @@ A geração é realizada localmente no navegador, utilizando a API criptográfic
 - JavaScript puro
 - Web Crypto API
 
-## Estrutura
-
-```text
-SECURE/
-├── index.html
-├── css/
-│   └── style.css
-├── js/
-│   └── script.js
-└── README.md
-```
-
 ## Execução
 
 Não é necessária instalação.
