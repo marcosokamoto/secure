@@ -2,18 +2,24 @@
 :root {
     color-scheme: dark;
 
-    --background: #0b0d12;
-    --surface: #131722;
-    --surface-secondary: #191f2b;
-    --border: #303747;
+    --background: #0b1014;
+    --surface: #111a20;
+    --surface-secondary: #17232b;
+    --surface-hover: #1d2b34;
+    --border: #2a3942;
+    --border-strong: #40535d;
 
-    --primary: #c4a7ff;
-    --primary-strong: #7041c7;
-    --primary-hover: #6033b3;
-    --secondary: #38bdf8;
+    --primary: #65d6c4;
+    --primary-hover: #8ae4d6;
+    --primary-soft: rgba(101, 214, 196, 0.12);
 
-    --text: #f1f3f9;
-    --text-secondary: #a0a8b8;
+    --button-bg: #32b8a5;
+    --button-hover: #65d6c4;
+    --button-text: #071411;
+
+    --text: #f1f5f7;
+    --text-secondary: #c0cbd1;
+    --text-muted: #9aaab3;
 
     --success: #4ade80;
     --danger: #f87171;
@@ -25,18 +31,24 @@
 [data-theme="light"] {
     color-scheme: light;
 
-    --background: #f5f6fa;
+    --background: #f5f7f8;
     --surface: #ffffff;
-    --surface-secondary: #f0eff6;
-    --border: #dfe2eb;
+    --surface-secondary: #f5f7f8;
+    --surface-hover: #e7efef;
+    --border: #d5dfe2;
+    --border-strong: #b9c9ce;
 
-    --primary: #6336b5;
-    --primary-strong: #7041c7;
-    --primary-hover: #6033b3;
-    --secondary: #087ca7;
+    --primary: #087f70;
+    --primary-hover: #066b5e;
+    --primary-soft: rgba(8, 127, 112, 0.09);
 
-    --text: #202333;
-    --text-secondary: #626a7b;
+    --button-bg: #087f70;
+    --button-hover: #066b5e;
+    --button-text: #ffffff;
+
+    --text: #182329;
+    --text-secondary: #394950;
+    --text-muted: #52646d;
 
     --success: #15803d;
     --danger: #b91c1c;
@@ -47,6 +59,10 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -99,6 +115,11 @@ a:focus-visible {
     font-size: 19px;
     font-weight: 800;
     letter-spacing: 1px;
+    transition: color 0.2s;
+}
+
+.logo:hover {
+    color: var(--primary);
 }
 
 .logo-icon {
@@ -108,6 +129,7 @@ a:focus-visible {
 
 .version {
     padding: 2px 7px;
+    border: 1px solid var(--border);
     border-radius: 5px;
     background: var(--surface-secondary);
     color: var(--text-secondary);
@@ -116,8 +138,8 @@ a:focus-visible {
 }
 
 .theme-toggle {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
     display: grid;
     place-items: center;
     border: 1px solid var(--border);
@@ -125,11 +147,12 @@ a:focus-visible {
     background: var(--surface);
     color: var(--text);
     font-size: 19px;
-    transition: background 0.2s;
+    transition: background 0.2s, border-color 0.2s;
 }
 
 .theme-toggle:hover {
-    background: var(--surface-secondary);
+    background: var(--surface-hover);
+    border-color: var(--border-strong);
 }
 
 .main {
@@ -171,6 +194,7 @@ a:focus-visible {
     border: 1px solid var(--border);
     border-radius: 16px;
     background: var(--surface);
+    transition: background 0.2s, border-color 0.2s;
 }
 
 .generator h2 {
@@ -199,7 +223,7 @@ a:focus-visible {
 }
 
 .password-result input::placeholder {
-    color: var(--text-secondary);
+    color: var(--text-muted);
     font-family: Arial, Helvetica, sans-serif;
     font-size: 13px;
     font-weight: 400;
@@ -207,7 +231,7 @@ a:focus-visible {
 
 .copy-button {
     min-width: 100px;
-    height: 52px;
+    min-height: 52px;
     padding: 0 14px;
     display: flex;
     align-items: center;
@@ -219,11 +243,12 @@ a:focus-visible {
     color: var(--text);
     font-size: 13px;
     font-weight: 600;
-    transition: background 0.2s;
+    transition: background 0.2s, border-color 0.2s;
 }
 
 .copy-button:hover:not(:disabled) {
-    background: var(--border);
+    background: var(--surface-hover);
+    border-color: var(--border-strong);
 }
 
 .copy-button:disabled {
@@ -252,6 +277,7 @@ a:focus-visible {
 .length-heading output {
     min-width: 38px;
     padding: 3px 8px;
+    border: 1px solid var(--border);
     border-radius: 6px;
     background: var(--surface-secondary);
     color: var(--primary);
@@ -266,7 +292,7 @@ a:focus-visible {
     display: block;
     border-radius: 10px;
     background: var(--border);
-    accent-color: var(--primary-strong);
+    accent-color: var(--primary);
     cursor: pointer;
 }
 
@@ -309,7 +335,8 @@ a:focus-visible {
 }
 
 .option:hover {
-    border-color: var(--primary-strong);
+    border-color: var(--primary);
+    background: var(--surface-hover);
 }
 
 .option input {
@@ -325,19 +352,20 @@ a:focus-visible {
     flex: 0 0 19px;
     display: grid;
     place-items: center;
-    border: 1px solid var(--text-secondary);
+    border: 1px solid var(--text-muted);
     border-radius: 5px;
     background: transparent;
+    transition: background 0.2s, border-color 0.2s;
 }
 
 .option input:checked + .custom-checkbox {
-    border-color: var(--primary-strong);
-    background: var(--primary-strong);
+    border-color: var(--button-bg);
+    background: var(--button-bg);
 }
 
 .option input:checked + .custom-checkbox::after {
     content: "✓";
-    color: #ffffff;
+    color: var(--button-text);
     font-size: 13px;
     font-weight: 700;
 }
@@ -367,21 +395,22 @@ a:focus-visible {
     width: 100%;
     min-height: 49px;
     margin-top: 25px;
+    padding: 10px 16px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 9px;
     border: 0;
     border-radius: 9px;
-    background: var(--primary-strong);
-    color: #ffffff;
+    background: var(--button-bg);
+    color: var(--button-text);
     font-size: 14px;
     font-weight: 700;
     transition: background 0.2s, transform 0.2s;
 }
 
 .generate-button:hover {
-    background: var(--primary-hover);
+    background: var(--button-hover);
 }
 
 .generate-button:active {
@@ -415,6 +444,7 @@ a:focus-visible {
 }
 
 .info-icon {
+    flex-shrink: 0;
     color: var(--primary);
     font-size: 22px;
 }
@@ -441,6 +471,7 @@ a:focus-visible {
 }
 
 .footer span:first-child {
+    color: var(--primary);
     font-weight: 700;
     letter-spacing: 1px;
 }
@@ -485,6 +516,20 @@ a:focus-visible {
     .footer {
         padding: 16px 0;
         flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 360px) {
+    .intro h1 {
+        font-size: 29px;
+    }
+
+    .generator {
+        padding: 18px 13px;
+    }
+
+    .range-labels {
+        font-size: 10px;
     }
 }
 
